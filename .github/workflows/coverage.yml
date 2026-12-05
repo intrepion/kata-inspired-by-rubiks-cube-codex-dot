@@ -22,4 +22,8 @@ jobs:
       - name: Install locked coverage tools
         run: npm ci --prefix tools/coverage --ignore-scripts --no-audit --no-fund
       - name: Test and report authored source
-        run: npm run coverage
+        run: |
+          # Attach the additional suite in this job's checkout only.
+          # Legacy Pages publishes from the root; keep additional tests under .github.
+          printf "\nrequire('../.github/coverage/cubie-validation.cjs');\n" >> tests/entry.test.cjs
+          npm run coverage
